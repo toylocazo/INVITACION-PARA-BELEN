@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Invitación para Belén</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      text-align: center;
+      padding: 30px;
+      background: linear-gradient(to bottom, #ffe4ec, #fff);
+      color: #880e4f;
+      overflow: hidden;
+    }
+
+    img {
+      width: 180px;
+      margin-bottom: 10px;
+      border-radius: 15px;
+    }
+
+    h1 {
+      font-size: 1.8em;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .nombre {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4em;
+      font-weight: normal;
+      margin: 10px 0 20px;
+      color: #d81b60;
+    }
+
+    .detalle {
+      font-size: 1.4em;
+      margin: 6px 0;
+    }
+
+    .botones {
+      margin-top: 50px;
+      position: relative;
+      height: 80px;
+    }
+
+    button {
+      padding: 12px 30px;
+      font-size: 1.4em;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .si {
+      background-color: #43a047;
+      color: white;
+      margin-right: 20px;
+    }
+
+    .no {
+      background-color: #e53935;
+      color: white;
+      position: absolute;
+    }
+
+    #mensaje-final {
+      margin-top: 40px;
+      font-size: 1.6em;
+      color: #4a148c;
+      padding: 0 20px;
+    }
+
+    /* Corazones flotando */
+    .corazon {
+      position: absolute;
+      color: #ff4081;
+      font-size: 24px;
+      animation: flotar 5s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes flotar {
+      0% {
+        bottom: 0;
+        opacity: 0.7;
+        transform: translateX(0);
+      }
+      100% {
+        bottom: 100%;
+        opacity: 0;
+        transform: translateX(50px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🎵 Música de fondo -->
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+    Tu navegador no soporta audio HTML5.
+  </audio>
+
+  <!-- 🐰 Conejito -->
+  <img src="conejo.png" alt="Conejito">
+
+  <h1>INVITACIÓN PARA ARREGLAR LAS COSAS CON...</h1>
+  <div class="nombre">BELÉN</div>
+
+  <div class="detalle">SÁBADO / 02 / AGOSTO</div>
+  <div class="detalle">DESDE LAS 16:00 HORAS EN ADELANTE</div>
+  <div class="detalle">LUGAR: CINEMARK MALL DE COMAS</div>
+  <div class="detalle">CONFIRMAR ASISTENCIA AL 913448237</div>
+
+  <div class="botones">
+    <button class="si" onclick="aceptar()">Sí</button>
+    <button class="no" id="btnNo" onmouseover="moverNo()">No</button>
+  </div>
+
+  <div id="mensaje-final"></div>
+
+  <script>
+    function aceptar() {
+      document.querySelector('.botones').style.display = 'none';
+      document.getElementById('mensaje-final').innerText = 
+        '¡Sabía que dirías que sí! 💕 Entonces comunícate conmigo y ponte más hermosa de lo que ya eres 💄✨';
+    }
+
+    function moverNo() {
+      const btnNo = document.getElementById('btnNo');
+      const maxX = window.innerWidth - 100;
+      const maxY = 50;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      btnNo.style.left = randomX + 'px';
+      btnNo.style.top = randomY + 'px';
+    }
+
+    // ❤️ Corazones flotantes
+    function lanzarCorazones() {
+      const body = document.body;
+      for (let i = 0; i < 15; i++) {
+        const corazon = document.createElement('div');
+        corazon.classList.add('corazon');
+        corazon.innerText = '❤';
+        corazon.style.left = Math.random() * window.innerWidth + 'px';
+        corazon.style.animationDuration = (3 + Math.random() * 2) + 's';
+        body.appendChild(corazon);
+        setTimeout(() => corazon.remove(), 5000);
+      }
+    }
+
+    setInterval(lanzarCorazones, 1200);
+  </script>
+
+</body>
+</html>
+
+
